@@ -51,9 +51,23 @@
         <p class="desc">
           Custom flight controller PCB built for a 249g drone. The drone is intended to be used while hiking
           to capture images. The chosen camera is a RunCam Thumb 2. Board will be powered from a 2S battery, and will
-          power and control two 10000KV motors. 
-
+          power and control four 10000KV motors.
         </p>
+        <ul class="bullet-list">
+          <li>Controls four onboard motors using TI MCF8316A drivers over UART</li>
+          <li>Controlling RunCam Thumb V2 Action Camera over UART</li>
+          <li>Onboard accelerometer and pressure for positional data, using SPI and I2C, respectively</li>
+          <li>Onboard BMS to protect 2S battery</li>
+          <li>Buck converters to convert battery voltage to 5V & 3V3</li>
+          <li>LDO to convert 5V to 1v8 to power pressure sensor</li>
+          <li>SWD header to program and debug MCU using STM NUCLEO-F446RE Dev Board</li>
+        </ul>
+        <p class="desc"><strong>Coming Soon:</strong></p>
+        <ul class="bullet-list">
+          <li>Adding RC receiver</li>
+          <li>Potentially switching LDO for 1V8 stage to buck</li>
+          <li>Adding charge controller to charge 2S battery over USB-C</li>
+        </ul>
         <div class="specs">
           <div class="spec"><span class="k">MCU</span><span class="v">STM32F411</span></div>
           <div class="spec"><span class="k">Protocols</span><span class="v">USB, I2C, SPI, SWD</span></div>
@@ -85,8 +99,35 @@
         </div>
         <p class="desc">
           Automotive Telemetry board for data collection during testing. Logs vibration, pressure, acceleration and temperatures.
-          Started this project to use while testing Paradigm and Formula MUN vehicles. 
+          Started this project to use while testing Paradigm and Formula MUN vehicles.
         </p>
+        <p class="desc">
+          Targets were to have a PCB with an overall footprint below 50mm x 50mm, with mounting holes. Overall BOM price target was
+          below $60 CAD. This was achieved through careful IC selection and reduction of unique parts.
+        </p>
+        <ul class="bullet-list">
+          <li>Uses SPI and I2C to log data from onboard Pressure Sensor & Accelerometer</li>
+          <li>Logs position using U-Blox MAX M10-S over I2C. This was selected due to integrated LNA, SAW and low price</li>
+          <li>Powered over USB-C 5V. Intended to allow connectivity and testing from any PC, as well as be powered using common power banks</li>
+          <li>Onboard TI TPS62160DSG buck converter to convert 5V to 3V3</li>
+          <li>Onboard Diodes Inc. AP2112 LDO to convert 3V3 to 1v8 to power BMP585</li>
+          <li>Power indication LEDs for all power stages (using FET for 1V8 given 2V forward drop of LED)</li>
+          <li>Thermistor linearization circuit to allow for easy modification of temperature resolution for varied testing scenarios</li>
+        </ul>
+        <p class="desc"><strong>Rev2 Modifications vs Rev1</strong></p>
+        <ul class="bullet-list">
+          <li>Changed STM pin selection for simplified routing</li>
+          <li>Changed from standard 20 pin SWD header to 6 pin debug header to connect to NUCLEO-F446RE CN4</li>
+          <li>Switched from USB-PD only to USB 2.0</li>
+          <li>Added MicroSD card slot to log data over SPI from the STM, allowing for data to be easily accessed and read on a PC</li>
+          <li>Modified thermistor circuit layout to allow for easy modification & smaller overall footprint</li>
+          <li>Decreased overall size of board</li>
+        </ul>
+        <p class="desc"><strong>Potential Additions:</strong></p>
+        <ul class="bullet-list">
+          <li>Support for onboard battery (either 1S or 2S). This would require a power path management IC</li>
+          <li>Potentially turn telem PCB into a TX module and develop an RX PCB to allow live wireless data logging</li>
+        </ul>
         <div class="specs">
           <div class="spec"><span class="k">MCU</span><span class="v">STM32F373CCT</span></div>
           <div class="spec"><span class="k">Protocols</span><span class="v">USB, I2C, SPI, SWD</span></div>
@@ -116,9 +157,18 @@
         <div class="tags">
           <span class="org-tag"><img src="Images/Logos/Formula MUN.png" alt="Formula MUN">Formula MUN</span>
         </div>
-        <p class="desc">
-          250V Drivetrain and shutoff circuit for a full size FSAE EV 
-        </p>
+        <p class="desc">250V Drivetrain and shutoff circuit for a full size FSAE EV</p>
+        <ul class="bullet-list">
+          <li>Utilizing prebuilt 1S6P Molicel 35A modules to reduce labour needed for assembly</li>
+          <li>Using 250V nominal to reduce cost for first year car, also reducing battery size</li>
+          <li>Integrating Orion O2 BMS for 250V, 6 module pack</li>
+          <li>Reduced overall motor + inverter cost from 14k CAD to 4000 CAD by purchasing older inverter & forum post for Emrax purchasing</li>
+          <li>Using Cascadia Rinehart PM250DZ inverter (leftover from Hyperloop and forgotten so it was free!)</li>
+          <li>Using chain driven differential driveline to reduce drivetrain complexity and allow for easy servicing</li>
+          <li>Developing HV safety and work policies to ensure maximal safety for members</li>
+        </ul>
+
+
         <div class="specs">
           <div class="spec"><span class="k">Top Speed</span><span class="v">100 km/h (62 mph)</span></div>
           <div class="spec"><span class="k">0-60km/h</span><span class="v">4 seconds</span></div>
@@ -156,7 +206,9 @@
         <ul class="bullet-list">
           <li>DC Contactor for Physical and Remote E-stop</li>
           <li>Redundant shutoffs: If auxiliary power or control signals are lost, motor will not have power</li>
-          <li>Using Golden Motor Inverter</li>
+          <li>Using Golden Motor Inverter, with CAN and analog controls</li>
+          <li>Capable of up to 150A, supplied by a 72V 50Ah Molicel pack</li>
+
         </ul>
         <div class="specs">
         <div class="spec"><span class="k">Top Speed</span><span class="v">120km/h (74.5mph)</span></div>
@@ -181,11 +233,12 @@
         </div>
         <p class="desc">Power Distribution PCB for Paradigm 2026 Go Kart.</p>
         <ul class="bullet-list">
-          <li>Supplied using 48V LiNMC Battery</li>
-          <li>Powers all onboard motors for steering</li>
-          <li>2 seperate 48V-12V Buck Converters</li>
-          <li>12V-5V Buck</li>
-          <li>Battery Intake protections using hotswap IC</li>
+          <li>Supplied using Aegis 48V LiNMC Battery</li>
+          <li>Powers onboard 48V motor for steering and 12V servos for brakiung</li>
+          <li>2 seperate 48V-12V Onsemi FAN6500B Buck Converters, capable of up to 10A output</li>
+          <li>TI TPS54561DPRR Buck converter for 12V to 5V conversion</li>
+          <li>Remote E-Stop to cut drivetrain relays when triggered by RC controller</li>
+          <li>Battery Intake protections using Analog Devices LT1641-1 hotswap IC</li>
         </ul>
         <div class="specs">
         <div class="spec"><span class="k">Buck Controller</span><span class="v">Onsemi FAN6500B</span></div>
@@ -216,6 +269,14 @@
           Final Control PCB for Paradigm AKS 2026. Based on STM32 POC board, with addition of a CAN transceiver and 
           additional pin breakouts.
         </p>
+        <ul class="bullet-list">
+        <li>Uses TI SN65HVD230 CAN transceiver to control drive motor</li>
+        <li>Uses PWM to control onboard braking serovs & steering motor</li>
+        <li>Uses Si Labs CP2104 USB to UART bridge to receive UART commands from onboard computer</li>
+        <li>TI TLV76733DRVR LDO to convert 5V input to 3V3</li>
+        <li>Micro USB headers with ESD protection for USB & UART interfaces</li>
+        </ul>
+
         <div class="specs">
         <div class="spec"><span class="k">Microprocessors</span><span class="v">STM32G474RET6</span></div>
         <div class="spec"><span class="k">Interfaces</span><span class="v">JTAG, UART, USB, CAN</span></div>
@@ -247,6 +308,13 @@
           Proof of Concept STM32 Board for testing and development of AKS 2026 Controls. Served as validation of hardware design
           and firmware integration of the STM platform and STM32G474. 
         </p>
+        <ul class="bullet-list">    
+        <li>Uses Si Labs CP2104 USB to UART bridge to receive UART commands from onboard computer</li>
+        <li>PWM Capable GPIO pins broken out for firmware development and testing</li>
+        <li>Micro USB headers with ESD protection for USB & UART interfaces</li>
+        <li>20 pin JTAG header to allow debug using ST-LINK V2-ISOL</li>
+        </ul>
+
         <div class="specs">
         <div class="spec"><span class="k">Microprocessors</span><span class="v">STM32G474RET6</span></div>
         <div class="spec"><span class="k">Interfaces</span><span class="v">JTAG, UART, USB</span></div>
