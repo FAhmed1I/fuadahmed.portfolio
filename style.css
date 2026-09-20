@@ -348,7 +348,7 @@
   .skill-list{ list-style:none; }
   .skill-list li{
     display:flex; justify-content: space-between; gap: 12px;
-    font-family: var(--mono); font-size: 12.5px;
+    font-family: var(--resume-font); font-size: 12.5px;
     padding: 9px 0; border-bottom: 1px solid var(--line-faint);
     color: var(--silk-dim);
   }
