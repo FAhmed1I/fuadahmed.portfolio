@@ -33,55 +33,7 @@
       <h2>Projects</h2>
       <div class="rule"></div>
     </div>
-
-    <!-- Drone Board -->
-    <article class="sheet">
-      <div class="sheet-media carousel">
-        <div class="carousel-slide"><img src="Images/Boards/Drone_Board_grid.png" alt="Mini drone flight controller"></div>
-        <div class="carousel-slide"><img src="Images/thumb2.jpg" alt="Mini drone flight controller"></div>
-      </div>
-      <div class="sheet-body">
-        <div class="sheet-top">
-          <h3>249g-Class Mini Drone Flight Controller</h3>
-          <span class="status active">Active build - Finalizing Schematic</span>
-        </div>
-        <div class="tags">
-          <span class="org-tag"><img src="Images/Fuad Ahmed .jpg" alt="Personal">Personal</span>
-        </div>
-        <p class="desc">
-          Custom flight controller PCB built for a 249g drone. The drone is intended to be used while hiking
-          to capture images. The chosen camera is a RunCam Thumb 2. Board will be powered from a 2S battery, and will
-          power and control four 10000KV motors.
-        </p>
-        <ul class="bullet-list">
-          <li>Controls four onboard motors using TI MCF8316A drivers over UART</li>
-          <li>Controlling RunCam Thumb V2 Action Camera over UART</li>
-          <li>Onboard accelerometer and pressure for positional data, using SPI and I2C, respectively</li>
-          <li>Onboard BMS to protect 2S battery</li>
-          <li>Buck converters to convert battery voltage to 5V & 3V3</li>
-          <li>LDO to convert 5V to 1v8 to power pressure sensor</li>
-          <li>SWD header to program and debug MCU using STM NUCLEO-F446RE Dev Board</li>
-        </ul>
-        <p class="desc"><strong>Coming Soon:</strong></p>
-        <ul class="bullet-list">
-          <li>Adding RC receiver</li>
-          <li>Potentially switching LDO for 1V8 stage to buck</li>
-          <li>Adding charge controller to charge 2S battery over USB-C</li>
-        </ul>
-        <div class="specs">
-          <div class="spec"><span class="k">MCU</span><span class="v">STM32F411</span></div>
-          <div class="spec"><span class="k">Protocols</span><span class="v">USB, I2C, SPI, SWD</span></div>
-          <div class="spec"><span class="k">Motor drivers</span><span class="v">4× TI MCT8316A1VRGFR</span></div>
-          <div class="spec"><span class="k">Motors</span><span class="v">4× Happymodel RS1102 KV10000</span></div>
-          <div class="spec"><span class="k">Battery</span><span class="v">2S1P 4000mAh 21700</span></div>
-        </div>
-        <div class="sheet-links">
-          <a href="Images/Documents/Drone Board.pdf">Schematic →</a>
-          <a href="https://github.com/FAhmed1I/mini_drone_project/tree/957e5d92b8cba57636a64847360986584fd1a7e2/Flight%20Controller%20PCB"> Github → </a>
-        </div>
-      </div>
-    </article>
-
+    
 <!-- Telemetry Board -->
     <article class="sheet">
       <div class="sheet-media carousel">
@@ -92,7 +44,7 @@
       <div class="sheet-body">
         <div class="sheet-top">
           <h3>Automotive Telemetry Board</h3>
-          <span class="status active">Active build - Revs for GPS & USB in progress</span>
+          <span class="status planning">Rev2 Complete</span>
         </div>
         <div class="tags">
           <span class="org-tag"><img src="Images/Fuad Ahmed .jpg" alt="Personal">Personal</span>
@@ -142,6 +94,56 @@
         </div>
       </div>
     </article>
+
+    <!-- Drone Board -->
+    <article class="sheet">
+      <div class="sheet-media carousel">
+        <div class="carousel-slide"><img src="Images/Boards/Drone_Board_grid.png" alt="Mini drone flight controller"></div>
+        <div class="carousel-slide"><img src="Images/thumb2.jpg" alt="Mini drone flight controller"></div>
+      </div>
+      <div class="sheet-body">
+        <div class="sheet-top">
+          <h3>249g-Class Mini Drone Flight Controller</h3>
+          <span class="status active">Active build - Finalizing Schematic</span>
+        </div>
+        <div class="tags">
+          <span class="org-tag"><img src="Images/Fuad Ahmed .jpg" alt="Personal">Personal</span>
+        </div>
+        <p class="desc">
+          Custom flight controller PCB built for a 249g drone. The drone is intended to be used while hiking
+          to capture images. The chosen camera is a RunCam Thumb 2. Board will be powered from a 2S battery, and will
+          power and control four 10000KV motors.
+        </p>
+        <ul class="bullet-list">
+          <li>Controls four onboard motors using TI MCF8316A drivers over UART</li>
+          <li>Controlling RunCam Thumb V2 Action Camera over UART</li>
+          <li>Onboard accelerometer and pressure for positional data, using SPI and I2C, respectively</li>
+          <li>Onboard BMS to protect 2S battery</li>
+          <li>Buck converters to convert battery voltage to 5V & 3V3</li>
+          <li>LDO to convert 5V to 1v8 to power pressure sensor</li>
+          <li>SWD header to program and debug MCU using STM NUCLEO-F446RE Dev Board</li>
+        </ul>
+        <p class="desc"><strong>Coming Soon:</strong></p>
+        <ul class="bullet-list">
+          <li>Adding RC receiver</li>
+          <li>Potentially switching LDO for 1V8 stage to buck</li>
+          <li>Adding charge controller to charge 2S battery over USB-C</li>
+        </ul>
+        <div class="specs">
+          <div class="spec"><span class="k">MCU</span><span class="v">STM32F411</span></div>
+          <div class="spec"><span class="k">Protocols</span><span class="v">USB, I2C, SPI, SWD</span></div>
+          <div class="spec"><span class="k">Motor drivers</span><span class="v">4× TI MCT8316A1VRGFR</span></div>
+          <div class="spec"><span class="k">Motors</span><span class="v">4× Happymodel RS1102 KV10000</span></div>
+          <div class="spec"><span class="k">Battery</span><span class="v">2S1P 4000mAh 21700</span></div>
+        </div>
+        <div class="sheet-links">
+          <a href="Images/Documents/Drone Board.pdf">Schematic →</a>
+          <a href="https://github.com/FAhmed1I/mini_drone_project/tree/957e5d92b8cba57636a64847360986584fd1a7e2/Flight%20Controller%20PCB"> Github → </a>
+        </div>
+      </div>
+    </article>
+
+
 
 <!-- FSAE Tractive -->
     <article class="sheet">
