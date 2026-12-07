@@ -6,9 +6,6 @@
 <title>Projects — Fuad</title>
 <link rel="icon" href="fa-icon.svg" type="image/svg+xml">
 <link rel="icon" href="fa-icon.ico" type="image/x-icon">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,9 +15,9 @@
     <nav class="nav-links">
       <a href="index.html">About</a>
       <a href="projects.html" class="active">Projects</a>
-      <a href="experience.html">Experience</a>
       <a href="resume.html">Resume</a>
       <a href="#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/fuad-ahmed226" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
   </div>
 </header>
@@ -34,8 +31,18 @@
       <div class="rule"></div>
     </div>
     
+    <nav class="group-nav" aria-label="Project groups">
+      <a href="#personal"><img src="Images/Fuad Ahmed .jpg" alt="">Personal</a>
+      <a href="#paradigm"><img src="Images/Logos/Copy of paradigm-geometry-bg-05.png" alt="">Paradigm Engineering</a>
+      <a href="#formula-mun"><img src="Images/Logos/Formula MUN.png" alt="">Formula MUN</a>
+    </nav>
+
+    <div class="project-group-head" id="personal">
+      <p class="resume-subhead">Personal</p>
+    </div>
+
 <!-- Telemetry Board -->
-    <article class="sheet">
+    <article class="sheet" id="telemetry-board">
       <div class="sheet-media carousel">
         <div class="carousel-slide"><img src="Images/Boards/Telem Board Front 3D.png" alt="Mini drone flight controller"></div>
         <div class="carousel-slide"><img src="Images/Boards/Telem Board Back 3D.png" alt="Mini drone flight controller"></div>
@@ -96,7 +103,7 @@
     </article>
 
     <!-- Drone Board -->
-    <article class="sheet">
+    <article class="sheet" id="drone-fc">
       <div class="sheet-media carousel">
         <div class="carousel-slide"><img src="Images/Boards/Drone_Board_grid.png" alt="Mini drone flight controller"></div>
         <div class="carousel-slide"><img src="Images/thumb2.jpg" alt="Mini drone flight controller"></div>
@@ -145,81 +152,13 @@
 
 
 
-<!-- FSAE Tractive -->
-    <article class="sheet">
-      <div class="sheet-media carousel">
-        <div class="carousel-slide"><img src="Images/Logos/Formula MUN.png" alt="Mini drone flight controller"></div>
-        <div class="carousel-slide"><img src="Images/Documents/Tractive Shutoff.png" alt="Mini drone flight controller"></div>
-      </div>
-      <div class="sheet-body">
-        <div class="sheet-top">
-          <h3>FSAE Tractive System</h3>
-          <span class="status active">Active build</span>
-        </div>
-        <div class="tags">
-          <span class="org-tag"><img src="Images/Logos/Formula MUN.png" alt="Formula MUN">Formula MUN</span>
-        </div>
-        <p class="desc">250V Drivetrain and shutoff circuit for a full size FSAE EV</p>
-        <ul class="bullet-list">
-          <li>Utilizing prebuilt 1S6P Molicel 35A modules to reduce labour needed for assembly</li>
-          <li>Using 250V nominal to reduce cost for first year car, also reducing battery size</li>
-          <li>Integrating Orion O2 BMS for 250V, 6 module pack</li>
-          <li>Reduced overall motor + inverter cost from 14k CAD to 4000 CAD by purchasing older inverter & forum post for Emrax purchasing</li>
-          <li>Using Cascadia Rinehart PM250DZ inverter (leftover from Hyperloop and forgotten so it was free!)</li>
-          <li>Using chain driven differential driveline to reduce drivetrain complexity and allow for easy servicing</li>
-          <li>Developing HV safety and work policies to ensure maximal safety for members</li>
-        </ul>
+    <div class="project-group-head" id="paradigm">
+      <p class="resume-subhead">Paradigm Engineering</p>
+      <p class="group-role">Team Lead &amp; Electrical Designer</p>
+    </div>
 
-
-        <div class="specs">
-          <div class="spec"><span class="k">Top Speed</span><span class="v">100 km/h (62 mph)</span></div>
-          <div class="spec"><span class="k">0-60km/h</span><span class="v">4 seconds</span></div>
-          <div class="spec"><span class="k">Voltage</span><span class="v">250V Battery</span></div>
-          <div class="spec"><span class="k">Motor</span><span class="v">Emxrax 228 (LV)</span></div>
-
-        </div>
-        <div class="sheet-links">
-          <a href="Images/Documents/Tractive Energy Calculation Sheet.xlsx">Calculation Model →</a>
-        </div>
-      </div>
-    </article>
-
-
-
-
-        <!--Paradigm 10kW Drivetrain -->
-    <article class="sheet">
-      <div class="sheet-media carousel">
-        <div class="carousel-slide">
-          <video controls preload="metadata">
-            <source src="Images/5999DC80-784B-48DC-90E8-7FA44298CB23.mov">
-          </video>
-        </div>
-      </div>
-      <div class="sheet-body">
-        <div class="sheet-top">
-          <h3>Paradigm 10kW Go-Kart Drivetrain</h3>
-          <span class="status planning">Complete</span>
-        </div>
-        <div class="tags">
-          <span class="org-tag"><img src="Images/Logos/Copy of paradigm-geometry-bg-05.png" alt="Paradigm Engineering">Paradigm Engineering</span>
-        </div>
-        <p class="desc">10kW Powertrain for Paradigm 2026 Go Kart.</p>
-        <ul class="bullet-list">
-          <li>DC Contactor for Physical and Remote E-stop</li>
-          <li>Redundant shutoffs: If auxiliary power or control signals are lost, motor will not have power</li>
-          <li>Using Golden Motor Inverter, with CAN and analog controls</li>
-          <li>Capable of up to 150A, supplied by a 72V 50Ah Molicel pack</li>
-
-        </ul>
-        <div class="specs">
-        <div class="spec"><span class="k">Top Speed</span><span class="v">120km/h (74.5mph)</span></div>
-        <div class="spec"><span class="k">Battery</span><span class="v">72V 50Ah Molicel</span></div>
-        <div class="spec"><span class="k">Motor</span><span class="v">10kW Golden Motor Liquid-Cooled BLDC</span></div>
-      </div>
-    </article>
     <!-- 50Ah Board -->
-    <article class="sheet">
+    <article class="sheet" id="power-board-50ah">
       <div class="sheet-media carousel">
         <div class="carousel-slide"><img src="Images/Boards/50Ah Power Board.png" alt="50Ah Power Board render"></div>
         <div class="carousel-slide"><img src="Images/Boards/50Ah Power Board 3D View.png" alt="50Ah Power Board 3D view"></div>
@@ -254,7 +193,7 @@
     </article>
     
     <!--AUX CTRL -->
-    <article class="sheet">
+    <article class="sheet" id="aux-control">
       <div class="sheet-media carousel">
         <div class="carousel-slide"><img src="Images/Boards/Aux CTRL 3D View.png" alt="50Ah Power Board render"></div>
         <div class="carousel-slide"><img src="Images/Boards/AUX CTRL.png" alt="50Ah Power Board 3D view"></div>
@@ -292,8 +231,40 @@
       </div>
     </article>
 
+        <!--Paradigm 10kW Drivetrain -->
+    <article class="sheet" id="paradigm-drivetrain">
+      <div class="sheet-media carousel">
+        <div class="carousel-slide">
+          <video controls preload="metadata">
+            <source src="Images/5999DC80-784B-48DC-90E8-7FA44298CB23.mov">
+          </video>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="sheet-top">
+          <h3>Paradigm 10kW Go-Kart Drivetrain</h3>
+          <span class="status planning">Complete</span>
+        </div>
+        <div class="tags">
+          <span class="org-tag"><img src="Images/Logos/Copy of paradigm-geometry-bg-05.png" alt="Paradigm Engineering">Paradigm Engineering</span>
+        </div>
+        <p class="desc">10kW Powertrain for Paradigm 2026 Go Kart.</p>
+        <ul class="bullet-list">
+          <li>DC Contactor for Physical and Remote E-stop</li>
+          <li>Redundant shutoffs: If auxiliary power or control signals are lost, motor will not have power</li>
+          <li>Using Golden Motor Inverter, with CAN and analog controls</li>
+          <li>Capable of up to 150A, supplied by a 72V 50Ah Molicel pack</li>
+
+        </ul>
+        <div class="specs">
+        <div class="spec"><span class="k">Top Speed</span><span class="v">120km/h (74.5mph)</span></div>
+        <div class="spec"><span class="k">Battery</span><span class="v">72V 50Ah Molicel</span></div>
+        <div class="spec"><span class="k">Motor</span><span class="v">10kW Golden Motor Liquid-Cooled BLDC</span></div>
+      </div>
+    </article>
+
         <!--STM32 POC -->
-    <article class="sheet">
+    <article class="sheet" id="stm32-poc">
       <div class="sheet-media carousel">
         <div class="carousel-slide"><img src="Images/Boards/STM32 POC.png" alt="50Ah Power Board render"></div>
         <div class="carousel-slide"><img src="Images/Boards/STM32 POC 3D View.png" alt="50Ah Power Board 3D view"></div>
@@ -328,51 +299,81 @@
       </div>
     </article>
 
-    <!--50Ah Backup "Brick Buck" Board-->
-    <article class="sheet">
+    <div class="project-group-head" id="formula-mun">
+      <p class="resume-subhead">Formula MUN</p>
+      <p class="group-role">Co-Founder &amp; High Voltage/Tractive Lead</p>
+    </div>
+
+<!-- FSAE Tractive -->
+    <article class="sheet" id="fsae-tractive">
       <div class="sheet-media carousel">
-        <div class="carousel-slide"><img src="Images/Boards/Brick Buck 3D View.jpg" alt="50Ah Power Board render"></div>
-        <div class="carousel-slide"><img src="Images/Boards/Brick Buck.png" alt="50Ah Power Board 3D view"></div>
+        <div class="carousel-slide"><img src="Images/Logos/Formula MUN.png" alt="Mini drone flight controller"></div>
+        <div class="carousel-slide"><img src="Images/Documents/Tractive Shutoff.png" alt="Mini drone flight controller"></div>
       </div>
       <div class="sheet-body">
         <div class="sheet-top">
-          <h3>50Ah Backup "Brick Buck" Board </h3>
-          <span class="status planning">Complete</span>
+          <h3>FSAE Tractive System</h3>
+          <span class="status active">Active build</span>
         </div>
         <div class="tags">
-          <span class="org-tag"><img src="Images/Logos/Copy of paradigm-geometry-bg-05.png" alt="Paradigm Engineering">Paradigm Engineering</span>
+          <span class="org-tag"><img src="Images/Logos/Formula MUN.png" alt="Formula MUN">Formula MUN</span>
         </div>
-        <p class="desc">
-         Backup System for the 50Ah Board using premade buck converter modules
-        </p>
+        <p class="desc">250V Drivetrain and shutoff circuit for a full size FSAE EV</p>
+        <ul class="bullet-list">
+          <li>Utilizing prebuilt 1S6P Molicel P28A blocks to reduce system complexity for a first year car</li>
+          <li>Integrating 3 daisy-chained Texas Instruments BQ79616 BMS Modules for monitoring the 6 module pack</li>
+          <li>Using Cascadia Rinehart PM250DZ inverter (leftover from Hyperloop and forgotten so it was free!)</li>
+          <li>Using chain driven differential driveline to reduce drivetrain complexity and allow for easy servicing</li>
+          <li>Developing HV safety and work policies to ensure maximal safety for members</li>
+        </ul>
 
+
+        <div class="specs">
+          <div class="spec"><span class="k">Top Speed</span><span class="v">100 km/h (62 mph)</span></div>
+          <div class="spec"><span class="k">0-60km/h</span><span class="v">4 seconds</span></div>
+          <div class="spec"><span class="k">Voltage</span><span class="v">250V Battery</span></div>
+          <div class="spec"><span class="k">Motor</span><span class="v">Emxrax 228 (LV)</span></div>
+
+        </div>
         <div class="sheet-links">
-          <a href="Images/Documents/Brick Buck PCB.pdf">Schematic →</a>
+          <a href="Images/Documents/Tractive Energy Calculation Sheet.xlsx">Calculation Model →</a>
+          <a href="Images/Documents/FSAE Tractive System Schematics.pdf">Schematics →</a>
         </div>
       </div>
     </article>
 
-  </section>
-
-        <!-- DigiDuel -->
-    <article class="sheet">
+    <!-- FSAE Tractive -->
+    <article class="sheet" id="fsae-battery-hv-pcb">
       <div class="sheet-media carousel">
-        <div class="carousel-slide"><img src="Images/Documents/Annotated_block_diagram.jpg" alt="50Ah Power Board render"></div>
+        <div class="carousel-slide"><img src="Images/Boards/HV Battery Master Board Schematic.png" alt="Mini drone flight controller"></div>
+        <div class="carousel-slide"><img src="Images/Logos/Formula MUN.png" alt="Mini drone flight controller"></div>
       </div>
       <div class="sheet-body">
         <div class="sheet-top">
-          <h3>DigiDuel</h3>
-          <span class="status planning">Complete</span>
+          <h3>High Voltage Battery Master Board</h3>
+          <span class="status active">Active build</span>
         </div>
-        <p class="desc">
-          Final Project for ECE4510: Digital Logic and Microprocessors
+        <div class="tags">
+          <span class="org-tag"><img src="Images/Logos/Formula MUN.png" alt="Formula MUN">Formula MUN</span>
+        </div>
+        <p class="desc">High Voltage Battery Master Board for a 250V FSAE Accumulator</p>
+        <ul class="bullet-list">
+          <li>Designing a HV Battery Master PCB for FSAE compliance & accumulator circuitry</li>
+          <li>PCB is fully high voltage to reduce complexity & allow for iterations of HV & LV Acummulator PCBs</li>
+          <li>Contains TSMP, precharge, discharge & HV-indicator circuitry</li>
 
-        </p>
-
+        </ul>
+        </div>
         <div class="sheet-links">
+          <a href="Images/Documents/HV-Battery-Master Board.pdf">Schematic →</a>
         </div>
       </div>
     </article>
+
+
+
+
+  </section>
 
 
   <!-- ============ CONTACT ============ -->
@@ -383,7 +384,7 @@
     </div>
     <div class="contact-row">
       <a href="mailto:fahmed22@mun.ca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>Email →</a>
-      <a href="www.linkedin.com/in/fuad-ahmed226"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn →</a>
+      <a href="https://www.linkedin.com/in/fuad-ahmed226"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn →</a>
       <a href="https://github.com/FAhmed1I"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98.01 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>GitHub →</a>
     </div>
     <p class="fine">© 2026 Fuad Ahmed. All rights reserved.</p>

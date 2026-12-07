@@ -13,8 +13,8 @@
     --line: rgba(51,85,221,0.25);
     --line-faint: rgba(15,22,38,0.08);
     --radius: 2px;
-    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-    --sans: 'IBM Plex Sans', -apple-system, sans-serif;
+    --mono: var(--resume-font);
+    --sans: var(--resume-font);
     --resume-font: Calibri, Georgia, 'Times New Roman', serif;
   }
 
@@ -150,8 +150,9 @@
     display:flex; align-items: baseline; gap: 14px;
     margin-bottom: 40px;
   }
-  .section-head h2{ font-size: 22px; }
+  .section-head h2{ font-family: var(--resume-font); font-size: 22px; }
   .section-head .rule{ flex:1; height:1px; background: var(--line-faint); }
+  .section-head-centered{ align-items: center; }
   .section-head .count{ font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
   /* ============================================================
@@ -412,12 +413,18 @@
     width: 240px; height: 240px; flex-shrink: 0;
     object-fit: contain;
   }
+  /* Logos with a baked-in white background: let the page show through the white */
+  .logo-blend{ mix-blend-mode: multiply; }
+  /* Wide wordmark logos: same 240px-tall box as the other logos so titles line up
+     across columns, but wider */
+  .timeline .logo.logo-wide{ width: 360px; max-width: 100%; height: 240px; }
   .timeline .what{ text-align: center; }
-  .timeline .what h4{ font-family: var(--resume-font); font-size: 20px; color: var(--silk); font-weight: 600; }
-  .timeline .what .org{ font-family: var(--resume-font); font-size: 18px; font-weight: 600; color: #000000; margin-bottom: 2px; }
+  .timeline .what h4{ font-family: var(--resume-font); font-size: 20px; color: var(--silk); font-weight: 600; margin-bottom: 0px;}
+  .timeline .what .org{ font-family: var(--resume-font); font-size: 20px; font-weight: 600; color: #000000; margin-bottom: 2px; }
   .timeline .what .org i{ font-weight: 400; font-style: italic; }
-  .timeline .what .location{ font-family: var(--resume-font); font-size: 16px; color: var(--muted); margin-bottom: 6px; }
-  .timeline .what p{ font-family: var(--resume-font); font-size: 14.5px; color: var(--silk-dim); max-width: 62ch; margin-left: auto; margin-right: auto; }
+  .timeline .what .location{ font-family: var(--resume-font); font-size: 16px; color: var(--muted); margin-bottom: 6px; text-align: left; max-width: 62ch; margin-left: auto; margin-right: auto; }
+  .timeline .what p{ font-family: var(--resume-font); font-size: 16px; color: var(--silk-dim); max-width: 62ch; margin-left: auto; margin-right: auto; }
+  .timeline .what p.company-blurb{ color: #000000; margin-top: 4px; margin-bottom: 10px; text-align:left }
   .timeline .what .bullet-list{
     text-align: left;
     max-width: 62ch;
@@ -425,9 +432,26 @@
     padding-left: 20px;
   }
   .timeline .what .bullet-list li{
-    font-family: var(--resume-font); font-size: 14.5px; color: var(--silk-dim);
+    font-family: var(--resume-font); font-size: 16px; color: var(--silk-dim);
     margin-bottom: 4px;
   }
+
+  /* Work experience entries: logo, title and company centered;
+     details below left-aligned; all text in the site navy */
+  .timeline-columns .what{ text-align: left; color: #16233F; }
+  .timeline-columns .role-row{ align-items: center; text-align: center; margin-bottom: 0; }
+  .timeline-columns .what h4, .timeline-columns .what .org{ line-height: 1.25; }
+  .timeline-columns .what .org{ text-align: center; }
+  .timeline-columns .what h4,
+  .timeline-columns .what .org,
+  .timeline-columns .what .location,
+  .timeline-columns .what p,
+  .timeline-columns .what p.company-blurb,
+  .timeline-columns .what .bullet-list li{ color: #16233F; }
+  .timeline-columns .what .location,
+  .timeline-columns .what p,
+  .timeline-columns .what .bullet-list{ margin-left: 0; margin-right: 0; }
+  .section-head-spaced{ margin-top: 64px; }
 
   .timeline .what .coursework-label{
     font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
@@ -447,10 +471,35 @@
   }
 
   .resume-subhead{
-    font-family: var(--mono); font-size: 24px; letter-spacing: 0.12em; text-transform: uppercase;
+    font-family: var(--resume-font); font-size: 24px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--copper); margin: 44px 0 8px;
   }
   .resume-subhead:first-of-type{ margin-top: 0; }
+
+  /* Project page group headings: centered, with the role held in that group */
+  .project-group-head{ text-align: center; margin: 56px 0 24px; scroll-margin-top: 80px; }
+  .project-group-head .resume-subhead{ margin: 0 0 10px; }
+  .group-role{ font-family: var(--resume-font); font-size: 18px; font-weight: 600; color: var(--silk); margin: 0; }
+
+  /* Jump links to each project group */
+  .group-nav{
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+    margin: -16px 0 8px;
+  }
+  .group-nav a{
+    font-family: var(--resume-font); font-size: 16px; font-weight: 600;
+    color: #000000; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 4px 16px 4px 4px; border: 1px solid #000000; border-radius: 999px;
+    transition: background .15s, color .15s;
+  }
+  .group-nav img{
+    width: 28px; height: 28px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: var(--panel);
+  }
+  .group-nav a:hover{ background: #000000; color: #fff; }
 
   /* ============================================================
      CONTACT / FOOTER
