@@ -423,6 +423,7 @@
   .timeline .what .org{ font-family: var(--resume-font); font-size: 20px; font-weight: 600; color: #000000; margin-bottom: 2px; }
   .timeline .what .org i{ font-weight: 400; font-style: italic; }
   .timeline .what .location{ font-family: var(--resume-font); font-size: 16px; color: var(--muted); margin-bottom: 6px; text-align: left; max-width: 62ch; margin-left: auto; margin-right: auto; }
+  .timeline:not(.timeline-columns) .what .location{ text-align: center; }
   .timeline .what p{ font-family: var(--resume-font); font-size: 16px; color: var(--silk-dim); max-width: 62ch; margin-left: auto; margin-right: auto; }
   .timeline .what p.company-blurb{ color: #000000; margin-top: 4px; margin-bottom: 10px; text-align:left }
   .timeline .what .bullet-list{
