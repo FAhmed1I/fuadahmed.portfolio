@@ -422,7 +422,7 @@
   .timeline .what h4{ font-family: var(--resume-font); font-size: 20px; color: var(--silk); font-weight: 600; margin-bottom: 0px;}
   .timeline .what .org{ font-family: var(--resume-font); font-size: 20px; font-weight: 600; color: #000000; margin-bottom: 2px; }
   .timeline .what .org i{ font-weight: 400; font-style: italic; }
-  .timeline .what .location{ font-family: var(--resume-font); font-size: 16px; color: var(--muted); margin-bottom: 6px; text-align: left; max-width: 62ch; margin-left: auto; margin-right: auto; }
+  .timeline .what .location{ font-family: var(--resume-font); font-size: 16px; font-style: italic; color: var(--muted); margin-bottom: 6px; text-align: left; max-width: 62ch; margin-left: auto; margin-right: auto; }
   .timeline:not(.timeline-columns) .what .location{ text-align: center; }
   .timeline .what p{ font-family: var(--resume-font); font-size: 16px; color: var(--silk-dim); max-width: 62ch; margin-left: auto; margin-right: auto; }
   .timeline .what p.company-blurb{ color: #000000; margin-top: 4px; margin-bottom: 10px; text-align:left }
@@ -478,8 +478,9 @@
   .resume-subhead:first-of-type{ margin-top: 0; }
 
   /* Project page group headings: centered, with the role held in that group */
-  .project-group-head{ text-align: center; margin: 56px 0 24px; scroll-margin-top: 80px; }
-  .project-group-head .resume-subhead{ margin: 0 0 10px; }
+  .project-group-head{ display: flex; align-items: center; justify-content: center; gap: 24px; text-align: left; margin: 56px 0 24px; scroll-margin-top: 80px; }
+  .group-logo{ display: block; flex-shrink: 0; width: 120px; height: 120px; object-fit: contain; }
+  .project-group-head .resume-subhead{ margin: 0 0 10px; font-weight: 700; color: #7F1734; }
   .group-role{ font-family: var(--resume-font); font-size: 18px; font-weight: 600; color: var(--silk); margin: 0; }
 
   /* Jump links to each project group */
