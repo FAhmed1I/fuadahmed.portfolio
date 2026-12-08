@@ -49,7 +49,7 @@
     <article class="sheet" id="telemetry-board">
       <div class="sheet-media carousel">
         <div class="carousel-slide">
-          <model-viewer src="Images/Boards/glb files/Telemetry Box.glb" alt="3D model of the automotive telemetry board"
+          <model-viewer src="Images/Boards/glb files/compressed/Telemetry Box.glb" alt="3D model of the automotive telemetry board"
             camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y"></model-viewer>
         </div>
         <div class="carousel-slide"><img src="Images/Boards/Telem Board Front 3D.png" alt="Automotive telemetry board, front render"></div>
@@ -173,7 +173,7 @@
       <div class="sheet-media carousel">
         <div class="carousel-slide"><img src="Images/Boards/50Ah Power Board Real Image.jpg" alt="50Ah Power Board assembled"></div>
         <div class="carousel-slide">
-          <model-viewer src="Images/Boards/glb files/50Ah Power Board.glb" alt="3D model of the 50Ah power board"
+          <model-viewer src="Images/Boards/glb files/compressed/50Ah Power Board.glb" alt="3D model of the 50Ah power board"
             camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y"></model-viewer>
         </div>
         <div class="carousel-slide"><img src="Images/Boards/50Ah Power Board.png" alt="50Ah Power Board render"></div>
@@ -211,7 +211,7 @@
     <article class="sheet" id="aux-control">
       <div class="sheet-media carousel">
         <div class="carousel-slide">
-          <model-viewer src="Images/Boards/glb files/Aux CTRL Board.glb" alt="3D model of the auxiliary control board"
+          <model-viewer src="Images/Boards/glb files/compressed/Aux CTRL Board.glb" alt="3D model of the auxiliary control board"
             camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y"></model-viewer>
         </div>
         <div class="carousel-slide"><img src="Images/Boards/Aux CTRL Board Real Image.png" alt="Auxiliary Control Board assembled"></div>
@@ -288,7 +288,7 @@
       <div class="sheet-media carousel">
         <div class="carousel-slide"><img src="Images/Boards/STM32 POC Real Image.jpeg" alt="STM32 POC Board assembled"></div>
         <div class="carousel-slide">
-          <model-viewer src="Images/Boards/glb files/STM32 POC.glb" alt="3D model of the STM32 POC board"
+          <model-viewer src="Images/Boards/glb files/compressed/STM32 POC.glb" alt="3D model of the STM32 POC board"
             camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y"></model-viewer>
         </div>
         <div class="carousel-slide"><img src="Images/Boards/STM32 POC.png" alt="STM32 POC Board 2D view"></div>
@@ -494,6 +494,14 @@
     if (slides.length === 0) return;
     slides[0].classList.add('is-active');
 
+    // 3D models only spin while their slide is showing; a hidden model that
+    // isn't spinning stops redrawing, so it costs nothing in the background.
+    const syncModels = () => slides.forEach(slide => {
+      const model = slide.querySelector('model-viewer');
+      if (model) model.toggleAttribute('auto-rotate', slide.classList.contains('is-active'));
+    });
+    syncModels();
+
     const images = slides
       .map(slide => slide.querySelector('img'))
       .filter(Boolean)
@@ -524,6 +532,7 @@
       index = (i + slides.length) % slides.length;
       slides[index].classList.add('is-active');
       dots[index].classList.add('is-active');
+      syncModels();
     };
 
     const prevBtn = document.createElement('button');
