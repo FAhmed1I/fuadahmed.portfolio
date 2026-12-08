@@ -7,6 +7,7 @@
 <link rel="icon" href="fa-icon.svg" type="image/svg+xml">
 <link rel="icon" href="fa-icon.ico" type="image/x-icon">
 <link rel="stylesheet" href="style.css">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
 <body>
 
@@ -47,9 +48,13 @@
 <!-- Telemetry Board -->
     <article class="sheet" id="telemetry-board">
       <div class="sheet-media carousel">
-        <div class="carousel-slide"><img src="Images/Boards/Telem Board Front 3D.png" alt="Mini drone flight controller"></div>
-        <div class="carousel-slide"><img src="Images/Boards/Telem Board Back 3D.png" alt="Mini drone flight controller"></div>
-        <div class="carousel-slide"><img src="Images/Boards/Telem Module Layout.png" alt="Mini drone flight controller"></div>
+        <div class="carousel-slide">
+          <model-viewer src="Images/Boards/glb files/Telemetry Box.glb" alt="3D model of the automotive telemetry board"
+            camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y"></model-viewer>
+        </div>
+        <div class="carousel-slide"><img src="Images/Boards/Telem Board Front 3D.png" alt="Automotive telemetry board, front render"></div>
+        <div class="carousel-slide"><img src="Images/Boards/Telem Board Back 3D.png" alt="Automotive telemetry board, back render"></div>
+        <div class="carousel-slide"><img src="Images/Boards/Telem Module Layout.png" alt="Automotive telemetry board PCB layout"></div>
       </div>
       <div class="sheet-body">
         <div class="sheet-top">
@@ -166,9 +171,13 @@
     <!-- 50Ah Board -->
     <article class="sheet" id="power-board-50ah">
       <div class="sheet-media carousel">
+        <div class="carousel-slide"><img src="Images/Boards/50Ah Power Board Real Image.jpg" alt="50Ah Power Board assembled"></div>
+        <div class="carousel-slide">
+          <model-viewer src="Images/Boards/glb files/50Ah Power Board.glb" alt="3D model of the 50Ah power board"
+            camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y"></model-viewer>
+        </div>
         <div class="carousel-slide"><img src="Images/Boards/50Ah Power Board.png" alt="50Ah Power Board render"></div>
         <div class="carousel-slide"><img src="Images/Boards/50Ah Power Board 3D View.png" alt="50Ah Power Board 3D view"></div>
-        <div class="carousel-slide"><img src="Images/Boards/50Ah Power Board Real Image.jpg" alt="50Ah Power Board assembled"></div>
       </div>
       <div class="sheet-body">
         <div class="sheet-top">
@@ -201,8 +210,13 @@
     <!--AUX CTRL -->
     <article class="sheet" id="aux-control">
       <div class="sheet-media carousel">
-        <div class="carousel-slide"><img src="Images/Boards/Aux CTRL 3D View.png" alt="50Ah Power Board render"></div>
-        <div class="carousel-slide"><img src="Images/Boards/AUX CTRL.png" alt="50Ah Power Board 3D view"></div>
+        <div class="carousel-slide">
+          <model-viewer src="Images/Boards/glb files/Aux CTRL Board.glb" alt="3D model of the auxiliary control board"
+            camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y"></model-viewer>
+        </div>
+        <div class="carousel-slide"><img src="Images/Boards/Aux CTRL Board Real Image.png" alt="Auxiliary Control Board assembled"></div>
+        <div class="carousel-slide"><img src="Images/Boards/AUX CTRL.png" alt="Auxiliary Control Board 2D view"></div>
+        <div class="carousel-slide"><img src="Images/Boards/Aux CTRL 3D View.png" alt="Auxiliary Control Board 3D view"></div>
       </div>
       <div class="sheet-body">
         <div class="sheet-top">
@@ -272,8 +286,13 @@
         <!--STM32 POC -->
     <article class="sheet" id="stm32-poc">
       <div class="sheet-media carousel">
-        <div class="carousel-slide"><img src="Images/Boards/STM32 POC.png" alt="50Ah Power Board render"></div>
-        <div class="carousel-slide"><img src="Images/Boards/STM32 POC 3D View.png" alt="50Ah Power Board 3D view"></div>
+        <div class="carousel-slide"><img src="Images/Boards/STM32 POC Real Image.jpeg" alt="STM32 POC Board assembled"></div>
+        <div class="carousel-slide">
+          <model-viewer src="Images/Boards/glb files/STM32 POC.glb" alt="3D model of the STM32 POC board"
+            camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y"></model-viewer>
+        </div>
+        <div class="carousel-slide"><img src="Images/Boards/STM32 POC.png" alt="STM32 POC Board 2D view"></div>
+        <div class="carousel-slide"><img src="Images/Boards/STM32 POC 3D View.png" alt="STM32 POC Board 3D view"></div>
       </div>
       <div class="sheet-body">
         <div class="sheet-top">
@@ -480,10 +499,14 @@
       .filter(Boolean)
       .map(img => ({ src: img.src, alt: img.alt }));
 
-    slides.forEach((slide, i) => {
+    // Slides without a photo (e.g. a 3D model) are skipped, so count photos
+    // separately to open the lightbox on the right one.
+    let photoIndex = 0;
+    slides.forEach((slide) => {
       const img = slide.querySelector('img');
       if (img) {
-        img.addEventListener('click', () => openLightbox(images, i));
+        const n = photoIndex++;
+        img.addEventListener('click', () => openLightbox(images, n));
         slide.style.backgroundImage = `url("${img.src}")`;
         slide.classList.add('has-img-bg');
       }
