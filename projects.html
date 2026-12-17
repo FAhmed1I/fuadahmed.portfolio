@@ -113,8 +113,12 @@
     <!-- Drone Board -->
     <article class="sheet" id="drone-fc">
       <div class="sheet-media carousel">
-        <div class="carousel-slide"><img src="Images/Boards/Drone_Board_grid.png" alt="Mini drone flight controller"></div>
-        <div class="carousel-slide"><img src="Images/thumb2.jpg" alt="Mini drone flight controller"></div>
+        <div class="carousel-slide"><img src="Images/Boards/Drone_Board_Grid.png" alt="Mini drone flight controller schematic"></div>
+        <div class="carousel-slide">
+          <model-viewer src="Images/Boards/glb files/compressed/Drone Board.glb" alt="3D model of the mini drone flight controller"
+            camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y"></model-viewer>
+        </div>
+        <div class="carousel-slide"><img src="Images/Boards/Drone Board.png" alt="Mini drone flight controller PCB layout"></div>
       </div>
       <div class="sheet-body">
         <div class="sheet-top">
@@ -133,7 +137,6 @@
           <li>Controls four onboard motors using TI MCF8316A drivers over UART</li>
           <li>Controlling RunCam Thumb V2 Action Camera over UART</li>
           <li>Onboard accelerometer and pressure for positional data, using SPI and I2C, respectively</li>
-          <li>Onboard BMS to protect 2S battery</li>
           <li>Buck converters to convert battery voltage to 5V & 3V3</li>
           <li>SWD header to program and debug MCU using STM NUCLEO-F446RE Dev Board</li>
         </ul>
